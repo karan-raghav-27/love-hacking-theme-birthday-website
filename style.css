@@ -1,0 +1,205 @@
+ /* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background: #050505;
+    color: #00ff00;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= Matrix Canvas ================= */
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background: black;
+}
+
+/* ================= CRT Overlay ================= */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(255, 255, 255, .03) 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* ================= Terminal ================= */
+.terminal {
+    width: 90%;
+    max-width: 1000px;
+    height: 85vh;
+    background: #101010;
+    border: 2px solid #00ff00;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00ff00, 0 0 40px rgba(0, 255, 0, .25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= Header ================= */
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    background: #181818;
+    border-bottom: 1px solid #00ff00;
+}
+
+.terminal-header h3 {
+    color: #00ff00;
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.buttons span {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+/* ================= Output ================= */
+.terminal-output {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    font-size: 16px;
+    scrollbar-width: thin;
+}
+
+.terminal-output::-webkit-scrollbar {
+    width: 8px;
+}
+
+.terminal-output::-webkit-scrollbar-thumb {
+    background: #00ff00;
+}
+
+/* ================= Input ================= */
+.input-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border-top: 1px solid #00ff00;
+    background: #111;
+}
+
+.prompt {
+    color: #00ff00;
+    white-space: nowrap;
+}
+
+#code-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ff00;
+    font-size: 17px;
+    font-family: inherit;
+}
+
+/* ================= Media ================= */
+.terminal-media {
+    width: 100%;
+    margin: 20px 0;
+    border: 2px solid #00ff00;
+    border-radius: 8px;
+    box-shadow: 0 0 15px #00ff00;
+}
+
+/* ================= Fade ================= */
+.fade {
+    animation: fade .8s ease;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: scale(.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ================= Blink Cursor ================= */
+.cursor {
+    animation: blink .8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ================= Glitch ================= */
+.glitch {
+    animation: glitch .25s infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(2px); }
+    25% { transform: translate(-2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, 2px); }
+    100% { transform: translate(0); }
+}
+
+/* ================= Flash ================= */
+.flash {
+    animation: flash .25s 6;
+}
+
+@keyframes flash {
+    50% { opacity: .25; }
+}
+
+/* ================= Matrix Mode ================= */
+.matrix {
+    background: black;
+    color: #00ff00;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+    .terminal {
+        width: 96%;
+        height: 95vh;
+    }
+    .terminal-output {
+        font-size: 14px;
+    }
+    .terminal-header h3 {
+        font-size: 15px;
+    }
+    #code-input {
+        font-size: 15px;
+    }
+}
